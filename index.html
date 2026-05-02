@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alarm Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Alarm Clock</h1>
+    </header>
+
+    <section class="clock-section">
+      <div id="current-time">00:00:00</div>
+      <div id="current-date"></div>
+    </section>
+
+    <section class="add-alarm-section">
+      <h2>Add Alarm</h2>
+      <form id="alarm-form">
+        <input type="time" id="alarm-time" required>
+        <input type="text" id="alarm-label" placeholder="Label (optional)" maxlength="30">
+        <button type="submit">+ Add</button>
+      </form>
+    </section>
+
+    <section class="alarm-list-section">
+      <h2>Alarms <span id="alarm-count"></span></h2>
+      <ul id="alarm-list"></ul>
+      <p id="no-alarms">No alarms set.</p>
+    </section>
+  </div>
+
+  <div id="ring-overlay" class="hidden">
+    <div class="ring-box">
+      <div class="ring-icon">⏰</div>
+      <div id="ring-label"></div>
+      <div id="ring-time"></div>
+      <button id="dismiss-btn">Dismiss</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

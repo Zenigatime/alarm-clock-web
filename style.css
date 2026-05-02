@@ -1,0 +1,318 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+header h1 {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #888;
+  text-align: center;
+}
+
+/* Clock */
+.clock-section {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+#current-time {
+  font-size: 5rem;
+  font-weight: 200;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#current-date {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+  letter-spacing: 0.1em;
+}
+
+/* Add Alarm */
+.add-alarm-section h2,
+.alarm-list-section h2 {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+#alarm-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#alarm-time {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #f0f0f0;
+  padding: 0.6rem 0.75rem;
+  font-size: 1.1rem;
+  border-radius: 4px;
+  outline: none;
+  width: 130px;
+  flex-shrink: 0;
+}
+
+#alarm-time:focus {
+  border-color: #555;
+}
+
+#alarm-label {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #f0f0f0;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+
+#alarm-label::placeholder {
+  color: #555;
+}
+
+#alarm-label:focus {
+  border-color: #555;
+}
+
+#alarm-form button {
+  background: #f0f0f0;
+  color: #0d0d0d;
+  border: none;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+#alarm-form button:hover {
+  background: #ccc;
+}
+
+/* Alarm list */
+#alarm-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#no-alarms {
+  color: #555;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.15s;
+}
+
+.alarm-item.active {
+  border-color: #444;
+}
+
+.alarm-item.ringing {
+  border-color: #f0f0f0;
+  animation: pulse-border 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-border {
+  from { border-color: #444; }
+  to   { border-color: #f0f0f0; }
+}
+
+.alarm-time-display {
+  font-size: 1.5rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  min-width: 70px;
+}
+
+.alarm-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.alarm-label-text {
+  font-size: 0.85rem;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alarm-item.inactive .alarm-time-display,
+.alarm-item.inactive .alarm-label-text {
+  opacity: 0.35;
+}
+
+/* Toggle switch */
+.toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #333;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  background: #888;
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #3a3a3a;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(18px);
+  background: #f0f0f0;
+}
+
+/* Delete button */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+  line-height: 1;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: #f0f0f0;
+}
+
+/* Ring overlay */
+#ring-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#ring-overlay.hidden {
+  display: none;
+}
+
+.ring-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ring-icon {
+  font-size: 4rem;
+  animation: ring-shake 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes ring-shake {
+  from { transform: rotate(-10deg); }
+  to   { transform: rotate(10deg); }
+}
+
+#ring-label {
+  font-size: 1.1rem;
+  color: #ccc;
+  letter-spacing: 0.05em;
+}
+
+#ring-time {
+  font-size: 3rem;
+  font-weight: 200;
+}
+
+#dismiss-btn {
+  margin-top: 1rem;
+  background: #f0f0f0;
+  color: #0d0d0d;
+  border: none;
+  padding: 0.7rem 2.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#dismiss-btn:hover {
+  background: #ccc;
+}
+
+.alarm-count-badge {
+  font-size: 0.7rem;
+  background: #333;
+  color: #888;
+  padding: 0.1em 0.5em;
+  border-radius: 10px;
+  vertical-align: middle;
+}
